@@ -5,7 +5,6 @@ date: 2026-06-02 12:00:00 -0500
 categories: []
 ---
 
-
 # Functions, Random Variables, and Why LLMs Are Not Deterministic Systems
 
 In the United States, by around 8th grade (ages 13–14), students are introduced to the concept of a **function**. This idea becomes foundational across nearly all of mathematics, including algebra, trigonometry, Euclidean geometry, calculus, differential equations, linear algebra, and abstract algebra.

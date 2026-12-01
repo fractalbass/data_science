@@ -308,11 +308,13 @@ Now, let's be careful about these numbers.  They are showing us *tokens/second* 
 - **Generation (decode):** producing 512 tokens from a short prompt.
 - **Prompt processing (prefill):** reading a ~3,000-token prompt and producing one token.
 
+
 | | GTX 1080 Ti | GB10 | Winner |
 |---|---|---|---|
 | Generation | 64.1 tokens/s | 52.3 tokens/s | 1080 Ti (~1.2x) |
-| Prompt processing | 1,134 tokens/s | 3,563 tokens/s | GB10 (~3.1x) |
+| Prompt processing | 1,134 tokens/s | 3,563 tokens/s | GB10 (~3.1x) |  
 
+<br>
 Each card came out on top in one test. The reason is that the two tasks stress different parts of the hardware.
 
 ### Generation is limited by memory bandwidth

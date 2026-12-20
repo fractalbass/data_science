@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Bach Suite in Dm and the Mathpacolypse
+title: Bach Suite in Dm and the Mathpocalypse
 date: 2026-12-20 12:00:00 -0500
 categories: []
 ---

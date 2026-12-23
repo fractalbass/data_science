@@ -1,9 +1,11 @@
 ---
 layout: post
-title: Bach Suite in Dm and the Mathpocalypse
+title: A Mathpocalypse?
 date: 2026-12-20 12:00:00 -0500
 categories: []
 ---
+
+![Mathpocalypse](/images/lean5.jpeg)
 
 Recent advances in generative AI have led to possible solutions to some of the most challenging mathematical problems ever considered. The [Clay Mathematics Institute Millennium Prize Problems](https://claymath.org/millennium-problems/) are a set of seven of the most difficult problems that mathematicians have ever considered. Recent headlines have been filled with news of how different AI models have made dramatic advances in solving these problems. But what does that mean, anyway? Is it like when you were a kid in a high school math class and were told to factor a polynomial, or maybe do long division? In this blog post, I am going to explore this question: How is generative AI being used to solve centuries-old math problems, and does it represent a threat to the discipline of mathematics?
 
@@ -15,9 +17,12 @@ I am reminded of an old joke:
 
 An engineer, a physicist, and a mathematician all attend a conference. In the middle of the night, a fire starts on the first floor of the hotel. The engineer, who is sleeping on the first floor, wakes up and sees their curtains on fire. They run to the bathroom, fill an ice bucket with water, throw it on the curtains, and are able to climb out and be rescued. When the fire reaches the second floor, a physicist finds themselves in a similar situation. They wake, see the fire, know of the ice bucket, and immediately grab a sheet of paper to scribble down some equations. Then they run into the bathroom, measure out a precise amount of water, and throw it on the fire. The last drop of water extinguishes the last bit of fire on the curtains, and they too are able to climb out the window and be rescued. Finally, the fire reaches the third floor, where the mathematician is. They wake up and note that the curtains are on fire. They know that there is an ice bucket in the bathroom and water available in the faucet. They jump up and exclaim, "Eureka! The curtains are on fire, but I know that there is an ice bucket in the bathroom and water in the faucet. Therefore, there is a solution to this problem, and I can prove it!" Then they promptly climb back into bed with a satisfied smile and go to sleep.
 
+![Joke](/images/lean2.jpeg)
+
+
 Anyway, let's take a look at some really simple proofs and how AI can be used to derive them.
 
-**The sum of two odd numbers is even.**
+#Proof 1: The sum of two odd numbers is even.
 
 The proof goes like this:
 
@@ -36,11 +41,13 @@ That is great, but how is AI being used to solve these problems? The answer invo
 
 Lean falls into a class of computer languages that are considered "compiled languages." Basically, this means that you write your program in what is essentially a word processor, and then you use a special program to convert your document into executable code that the computer can run. This process of translation is called "compiling" a program. Anybody who has tried to write compiled code before, like C, for example, can tell you that getting the program to compile and run is where a lot of time can be spent. However, in most, if not all, situations, the value comes from executing the compiled code to solve some kind of problem that people have.
 
+![Even and Odd](/images/lean3.jpeg)
+
 Lean, however, is a very interesting language in that what we are interested in is just getting our program to compile. The reason is that, in Lean, we can express our mathematical proofs. If the code compiles in Lean, then that means that our proof, which is a combination of different mathematical facts, is valid.
 
-To get a sense of this, let's look at how we might write the proof that the sum of two odd numbers is even in Lean. Please feel free to code along. To do this, you can either install Lean on your computer, run it in the Microsoft Visual Studio Code IDE, or use the web version at <https://live.lean-lang.org>.
+## Now in LEAN...
 
-Here is the code:
+To get a sense of this, let's look at how we might write the proof that the sum of two odd numbers is even in Lean. Please feel free to code along. To do this, you can either install Lean on your computer, run it in the Microsoft Visual Studio Code IDE, or use the web version at <https://live.lean-lang.org>.
 
 ```lean
 import Mathlib
@@ -92,7 +99,11 @@ The last line above shows that the sum of our two odd numbers is two times somet
 
 That one was fun, but let's consider a more difficult case.  We will do the same thing we did last time, and show the proof first as it is typically presented, and then we will show the proof as it could be written in LEAN.
 
-** The square root of 2 is irrational. **
+#Proof 2: The square root of 2 is irrational.
+
+For a second example of how Lean can be used, we will prove that the square root of 2 is irrational using a classic logic technique called proof by contradiction.
+
+![Trisected Angles](/images/lean4.jpeg)
 
 Suppose that \(\sqrt{2}\) is a rational number, meaning that it can be written as a fraction in lowest terms:
 
@@ -148,6 +159,8 @@ $$
 \boxed{\sqrt{2}\text{ is irrational}}
 $$
 
+##Now in LEAN...
+
 So, how might we go about writing this in LEAN? 
 
 Well, all I have to do is translate the above proof into LEAN code and if it compiles, great. But... LEAN code is hard!  I don't want to spend an hour doing that.  I know...  I'll just have Gemini (or Claude, or GPT 5.6, or QWEN, or ....).
@@ -199,13 +212,13 @@ BOOM!  Slap that into LEAN and see if it compiles.  If there are no complaints, 
 
 But why stop there...
 
-** Prove that you cannot tri-sect an angle using just a straight edge and a compass. **
+#Proof 3: EVERY constructable angle cannot be "tri-sected" using only an unmarked straight edge and a compass.
+
+![Trisected Angles](/images/lean5.jpeg)
 
 ## Why an arbitrary angle cannot be trisected with a straightedge and compass
 
-It is important to state the result precisely. Some angles can be trisected with an unmarked straightedge and compass. For example, a \(90^\circ\) angle can be trisected because a \(30^\circ\) angle is constructible. The theorem is that there is no straightedge-and-compass construction that trisects every angle.
-
-We will prove this by showing that the constructible \(60^\circ\) angle cannot be trisected.
+It is important to state the result precisely. Some angles can be trisected with an unmarked straightedge and compass. For example, a \(90^\circ\) angle can be trisected because a \(30^\circ\) angle is constructible. The theorem is that there is no straightedge-and-compass construction that trisects every angle.  In order to prove the hypothesis, we will use a technique called proof by counter.  In otherwords, we will find an angle that cannot be trisected.  That angle will be that the constructible \(60^\circ\) angle cannot be trisected.
 
 ### Constructible numbers
 
@@ -219,7 +232,7 @@ $$
 
 This follows because each new point in a straightedge-and-compass construction is obtained by intersecting lines and circles. Finding such an intersection requires solving either a linear equation or a quadratic equation. Consequently, each step can increase the degree of the associated number field by at most a factor of \(2\).
 
-### Assume that a \(60^\circ\) angle can be trisected
+###Assume that a \(60^\circ\) angle can be trisected
 
 A \(60^\circ\) angle is constructible because it is one of the angles of an equilateral triangle.
 
@@ -310,6 +323,8 @@ This contradicts our assumption that the \(60^\circ\) angle can be trisected wit
 Therefore, a \(60^\circ\) angle cannot be trisected using only an unmarked straightedge and compass. Since even this one constructible angle cannot be trisected, no straightedge-and-compass procedure can trisect every angle.
 
 This is a fascinating proof because it takes the geometric problem, and use techniques in triganometry and number theory in the proof.  This is a great example of how this problem in Geometry is related to other mathematical topics.  More on that a bit later.
+
+## Now in LEAN...
 
 Anyway, let's look at this in LEAN.  (Again, I am gonna have Gemini do it because...  "LEAN is mean." Yeah.  I just made that up.)
 
@@ -408,13 +423,22 @@ theorem sixty_degree_trisection_impossible
 
 Wow.  Ok.  Cool!
 
+#So Where Does This Leave Us?
+
 So, as you can see in the last example...  I don't want to write that LEAN code.  I could... but it would take forever.  That is where AI comes into play.  Generative AI (GPT, Gemini, Claude, Qwen, etc.) are all able to generate the Lean code to prove certain things. How it does that is really the magic of Gen AI and of the dark art of writing prompts that feed into the large language models that produce the Lean code.
 
-At the end of the day, the Lean code that AI is generating compiles. Great. That means that there are no logical problems with the proof. The challenge, however, is this: How do we know that what we prompted the model with, or rather what we *intended* to prompt the model with, is actually what is represented in the code?
+Lately, I have been working on playing Bach’s Cello Suite No. 2 in D Minor on my bass. In doing so, I've come to realize that some of the great works of mathematics are a lot like great musical compositions. Now, I could easily load Suite Number 2 into music-editing software and have the computer play every note correctly, probably with greater precision than I ever will. But that is not the point of playing music.  The point is the experience of wrestling with the music, discovering its structure, and gradually coming to understand what those notes mean.
 
-If we overlook that potentially troubling issue, the amazing thing showing up in the resulting proofs that Gen AI has coded in Lean is that the models seem to be able to draw connections from other areas of mathematics to help solve them. This is explained in some detail in the December 2 episode of *The Rest Is Science* podcast with Hannah Fry and Michael Stevens.  This is at the core of mathematics.  
+![MathMusic](/images/lean6.jpeg)
 
-Some of the mathematical solutions that AI is responsible for do, or will, have a profound impact on the world around us. A proof of the Riemann Hypothesis may be an example in cryptography, since a deeper understanding of how prime numbers are distributed bears on the security of the encryption we rely on. In the broader history of the world, this kind of thing has happened before. Consider the printing press, the steam engine, the MRI machine, and the atomic bomb. All of these inventions dramatically affected the trajectory of civilization. I am sure that AI's impact on mathematics will be no different.
+Mathematics may be arriving at a similar moment. Lean, combined with generative AI, can produce complex proofs and verify that every logical step is valid. That is remarkable, but having a computer spit out Lean code, even correct Lean code, is not the same as doing mathematics. Mathematics is not merely the mechanical construction of a proof. It is also the act of finding the right question, forming a conjecture, *understanding* why a result is true, and seeing how it connects to thing around it.
 
-As I have worked on Suite No. 2 in D Minor on my bass, I have come to realize that some of the great works of mathematics are similar to great musical compositions. I can easily load Suite No. 2 into music-editing software and play it back. Now we are starting to find ourselves with tools that allow us to program complex mathematical proofs and have them verified. But the "art," if you will, or maybe the fun, or the spiritual experience of truly understanding these proofs, is where I find the real joy in mathematics. So, will AI destroy math as we know it? Well, just because my computer can play Bach doesn't mean music is dead.
+For all their power, AI models need something to investigate. The models are, essentially, mathematical functions that have to have some kind of INPUT to act on. We must give them that input in the form of a conjecture, a hypothesis, or at least a direction in which to search. Sometimes they uncover surprising connections along the way, including connections to areas of mathematics that humans had not thought to explore. That does not make mathematical discovery obsolete. It may instead give us a much more powerful way to pursue it. Perhaps mathematicians have been like astronomers working without telescopes, and AI has suddenly placed an extraordinary new instrument in their hands. The telescope does not replace the astronomer. It reveals a larger universe and gives the astronomer more to wonder about.
+
+![Math Telescope](/images/lean7.jpeg)
+
+So, will AI destroy mathematics as we know it? I do not think so. A computer can play Bach, but that does not make music dead. And a computer can produce a proof, but that does not exhaust the meaning or joy of doing mathematics. In both cases, the art lies not only in reaching the end, but in understanding the journey.
+
+--Disclaimer:  Generative AI was used, in part, to create this post, particulary the images.  The selection of the examples, the analogy to music and astronomy, and the spelling and grammar mistakes are all mine exclusively.
+
 ~~~~
